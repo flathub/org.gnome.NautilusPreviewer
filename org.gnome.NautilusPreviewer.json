@@ -10,9 +10,6 @@
     "cleanup": [
         "/include",
         "/lib/pkgconfig",
-        "/share/gtk-doc",
-        "/share/man",
-        "/share/pkgconfig",
         "*.a"
     ],
     "finish-args": [
@@ -23,7 +20,10 @@
         "--share=network",
         "--device=dri",
         "--talk-name=org.freedesktop.FileManager1",
-        "--filesystem=home:ro"
+        "--talk-name=org.gtk.vfs.*",
+        "--filesystem=home:ro",
+        "--filesystem=xdg-data/sushi:ro",
+        "--filesystem=xdg-run/gvfsd"
     ],
     "build-options": {
         "append-path": "/usr/lib/sdk/rust-stable/bin:"
@@ -51,12 +51,15 @@
             "config-opts": [
                 "-DBUILD_CPP_TESTS=OFF",
                 "-DBUILD_GTK_TESTS=OFF",
+                "-DBUILD_MANUAL_TESTS=OFF",
                 "-DENABLE_BOOST=OFF",
                 "-DENABLE_CPP=OFF",
                 "-DENABLE_GOBJECT_INTROSPECTION=OFF",
-                "-DENABLE_LIBOPENJPEG=openjpeg2",
+                "-DENABLE_LIBCURL=OFF",
+                "-DENABLE_LIBOPENJPEG=ON",
                 "-DENABLE_QT5=OFF",
-                "-DENABLE_QT6=OFF"
+                "-DENABLE_QT6=OFF",
+                "-DENABLE_UTILS=OFF"
             ],
             "cleanup": [
                 "/bin"
@@ -80,9 +83,6 @@
                 "--disable-unittest",
                 "--disable-samples"
             ],
-            "cleanup": [
-                "/bin"
-            ],
             "sources": [
                 {
                     "type": "archive",
@@ -99,7 +99,9 @@
         {
             "name": "djvulibre",
             "config-opts": [
-                "--disable-desktopfiles"
+                "--disable-dependency-tracking",
+                "--disable-desktopfiles",
+                "--disable-xmltools"
             ],
             "cleanup": [
                 "/bin"
@@ -131,7 +133,7 @@
                 "-Dintrospection=enabled",
                 "-Dnautilus=false",
                 "-Dpreviewer=false",
-                "-Dshell=true",
+                "-Dshell=false",
                 "-Dtests=false",
                 "-Dthumbnailer=false",
                 "-Dtiff=disabled",
@@ -154,28 +156,6 @@
                         "mkdir .cargo",
                         "cp cargo/config .cargo/"
                     ]
-                }
-            ]
-        },
-        {
-            "name": "sourceview-5",
-            "buildsystem": "meson",
-            "config-opts": [
-                "-Dbuild-testsuite=false",
-                "-Ddocumentation=false",
-                "-Dinstall-tests=false",
-                "-Dintrospection=enabled",
-                "-Dvapi=false"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-5.22.0.tar.xz",
-                    "sha256": "3ebce33c781e65590a450ecd3ffade480d8e3135b52ee996f1620d6c7dffbbff",
-                    "x-checker-data": {
-                        "type": "gnome",
-                        "name": "gtksourceview"
-                    }
                 }
             ]
         },
