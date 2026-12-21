@@ -64,8 +64,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://poppler.freedesktop.org/poppler-26.10.0.tar.xz",
-                    "sha256": "6792cb7c69205007ad87d2e936cecc5b3a31fac29ab54ffc3175fdb6b2a6ce35",
+                    "url": "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz",
+                    "sha256": "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 3686,
@@ -170,8 +170,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-5.22.0.tar.xz",
-                    "sha256": "3ebce33c781e65590a450ecd3ffade480d8e3135b52ee996f1620d6c7dffbbff",
+                    "url": "https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-5.22.1.tar.xz",
+                    "sha256": "b06b636c44e6bd6381ba7f9f737953492b1ef493ab2b18985426192001bcc2b3",
                     "x-checker-data": {
                         "type": "gnome",
                         "name": "gtksourceview"
@@ -185,8 +185,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.gnome.org/sources/sushi/51/sushi-51.2.tar.xz",
-                    "sha256": "928c0155bd5664098bdb4d591806e70e8219a4b66bf46c95382f72589e4e9a6e",
+                    "url": "https://download.gnome.org/sources/sushi/51/sushi-51.3.tar.xz",
+                    "sha256": "c63d7e86eaa8f0a87b456c0f6d55c485b295f6d724289388d2822f79b9e489b5",
                     "x-checker-data": {
                         "type": "gnome",
                         "is-important": true,
